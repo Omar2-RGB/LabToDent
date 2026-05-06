@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dental Lab Pro | Login</title>
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+  <main class="login-page">
+
+    <section class="login-hero">
+      <button class="lang-btn" id="langBtn">English</button>
+
+      <div class="hero-content">
+        <div class="hero-logo">
+          <img src="assets/logo.png" alt="Dental Lab Pro Logo" />
+        </div>
+
+        <p class="eyebrow" data-i18n="eyebrow">نظام مخابر الأسنان الذكي</p>
+
+        <h1 data-i18n="title">
+          إدارة مخبر الأسنان من أول طلب حتى التسليم
+        </h1>
+
+        <p class="subtitle" data-i18n="subtitle">
+          نظام احترافي لإدارة الطلبات، الأطباء، الفواتير، المدفوعات، والتقارير.
+        </p>
+
+        <div class="hero-stats">
+          <div>
+            <strong>24/7</strong>
+            <span data-i18n="stat1">متابعة مستمرة</span>
+          </div>
+          <div>
+            <strong>2</strong>
+            <span data-i18n="stat2">لغتين</span>
+          </div>
+          <div>
+            <strong>PDF</strong>
+            <span data-i18n="stat3">فواتير جاهزة</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-side">
+      <div class="login-card">
+        <div class="card-header">
+          <img src="assets/logo.png" alt="Logo" />
+          <div>
+            <h2 data-i18n="loginTitle">تسجيل الدخول</h2>
+            <p data-i18n="loginSub">أدخل بياناتك للوصول للنظام</p>
+          </div>
+        </div>
+
+        <form id="loginForm">
+          <div class="field">
+            <label data-i18n="username">اسم المستخدم</label>
+            <input id="username" type="text" placeholder="admin" autocomplete="username" required />
+          </div>
+
+          <div class="field">
+            <label data-i18n="password">كلمة المرور</label>
+            <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+          </div>
+
+          <button class="login-btn" type="submit">
+            <span data-i18n="loginBtn">دخول</span>
+          </button>
+        </form>
+
+        <div id="errorMsg"></div>
+
+        <p class="footer-text" data-i18n="footer">
+          Dental Lab Pro — نظام إدارة مخابر الأسنان
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

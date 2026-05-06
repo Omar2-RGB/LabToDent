@@ -1,0 +1,41 @@
+CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  username VARCHAR(100) UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  role VARCHAR(50) DEFAULT 'admin',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE doctors (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  phone VARCHAR(50),
+  clinic_name VARCHAR(150),
+  address TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE cases (
+  id SERIAL PRIMARY KEY,
+  doctor_id INTEGER REFERENCES doctors(id) ON DELETE CASCADE,
+  patient_name VARCHAR(150),
+  work_type VARCHAR(100) NOT NULL,
+  shade VARCHAR(50),
+  teeth_count INTEGER DEFAULT 1,
+  price NUMERIC(10,2) DEFAULT 0,
+  status VARCHAR(50) DEFAULT 'new',
+  delivery_date DATE,
+  notes TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE invoices (
+  id SERIAL PRIMARY KEY,
+  case_id INTEGER REFERENCES cases(id) ON DELETE CASCADE,
+  total NUMERIC(10,2) NOT NULL,
+  paid NUMERIC(10,2) DEFAULT 0,
+  remaining NUMERIC(10,2) GENERATED ALWAYS AS (total - paid) STORED,
+  status VARCHAR(50) DEFAULT 'unpaid',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

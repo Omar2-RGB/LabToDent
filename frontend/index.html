@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dental Lab Pro</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+<div class="brand-logo-img">
+  <img src="assets/logo.png" alt="logo">
+</div>
+    <div>
+        <h3>Dental Lab Pro</h3>
+        <p data-i18n="systemName">نظام إدارة المخبر</p>
+      </div>
+    </div>
+
+   <nav class="menu">
+
+  <div class="menu-section open">
+    <button class="menu-section-title" onclick="toggleMenuSection(this)">
+      <span>القائمة الرئيسية</span><span>⌄</span>
+    </button>
+
+    <div class="menu-items">
+      <button class="nav-btn active" data-page="dashboard">
+        <span>🏠</span><span>Dashboard</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu-section open">
+    <button class="menu-section-title" onclick="toggleMenuSection(this)">
+      <span>الأوامر</span><span>⌄</span>
+    </button>
+
+    <div class="menu-items">
+      <button class="nav-btn" data-page="cases"><span>➕</span><span>إنشاء طلب جديد</span></button>
+      <button class="nav-btn" data-page="activeCases">
+      <span>📂</span><span>أوامر العمل النشطة</span>
+      </button>
+      <button class="nav-btn" data-page="completedCases">
+       <span>✅</span><span>أوامر العمل المكتملة</span>
+       </button>
+       <button class="nav-btn" data-page="cancelledCases">
+       <span>❌</span><span>أوامر العمل الملغاة</span>
+       </button>   
+        <button class="nav-btn" data-page="sendCompleted">
+         <span>📤</span><span>إرسال العوامل المكتملة</span>
+        </button>
+       </div>
+       </div>
+
+  <div class="menu-section">
+    <button class="menu-section-title" onclick="toggleMenuSection(this)">
+      <span>التجارب</span><span>⌄</span>
+    </button>
+
+    <div class="menu-items">
+    <button class="nav-btn" data-page="trials">
+      <span>📝</span><span>قائمة التجارب</span>
+      </button>
+      <button class="nav-btn" data-page="pendingTrials">
+      <span>📭</span><span>التجارب غير المسلّمة</span>
+       </button>
+       <button class="nav-btn" data-page="trials">
+       <span>➕</span><span>إدخال تجربة</span>
+       </button>
+       <button class="nav-btn" data-page="trialExit">
+       <span>🚪</span><span>خروج تجربة</span>
+       </button>
+       </div>
+       </div>
+
+  <div class="menu-section">
+    <button class="menu-section-title" onclick="toggleMenuSection(this)">
+      <span>التقارير</span><span>⌄</span>
+    </button>
+
+    <div class="menu-items">
+    <button class="nav-btn" data-page="dentureReport">
+   <span>📄</span><span>تقرير قطع الأسنان الصناعية</span>
+      </button>
+    <button class="nav-btn" data-page="rptReport">
+    <span>📄</span><span>تقرير أعمال RPT</span>
+    </button>
+    </div>
+  </div>
+
+  <div class="menu-section">
+    <button class="menu-section-title" onclick="toggleMenuSection(this)">
+      <span>المالية</span><span>⌄</span>
+    </button>
+
+    <div class="menu-items">
+      <button class="nav-btn" data-page="payments">
+     <span>💵</span><span>الدفع</span>
+      </button>
+      <button class="nav-btn" data-page="collections">
+      <span>💳</span><span>التحصيل</span>
+      </button>
+      <button class="nav-btn" data-page="currentMovements">
+     <span>📈</span><span>الحركات الحالية</span>
+     </button>
+    <button class="nav-btn" data-page="currentLedger">
+    <span>📚</span><span>السجل الحالي</span>
+    </button>
+    </div>
+  </div>
+
+  <div class="menu-section">
+    <button class="menu-section-title" onclick="toggleMenuSection(this)">
+      <span>التعريفات</span><span>⌄</span>
+    </button>
+
+    <div class="menu-items">
+       <button class="nav-btn" data-page="clinics">
+       <span>🏥</span><span>العيادات</span>
+      </button>
+      <button class="nav-btn" data-page="doctors"><span>👨‍⚕️</span><span>أطباء الأسنان</span></button>
+      <button class="nav-btn" data-page="technicians">
+      <span>👷‍♂️</span><span>الفني</span>
+      </button>    
+      <button class="nav-btn" data-page="artificialTeeth">
+      <span>🦷</span><span>الأسنان الاصطناعية</span>
+      </button>
+      <button class="nav-btn" data-page="shades">
+      <span>🎨</span><span>تعريف الظل/ اللون</span>
+      </button>
+      <button class="nav-btn" data-page="trialTypes">
+      <span>🔬</span><span>أنواع التجربة</span>
+      </button>
+      <button class="nav-btn" data-page="externalLabs">
+      <span>🧪</span><span>مختبر خارجي جديد</span>
+      </button>
+      <button class="nav-btn" data-page="priceList">
+      <span>💲</span><span>قائمة الأسعار</span>
+      </button>
+      <button class="nav-btn" data-page="dentureCustomizations">
+      <span>🧩</span><span>تخصيص الأطقم</span>
+      </button>
+      <button class="nav-btn" data-page="materials">
+      <span>🧱</span><span>المواد</span>
+      </button>
+      <button class="nav-btn" data-page="bankAccounts">
+     <span>🏦</span><span>الحساب البنكي</span>
+      </button>
+      <button class="nav-btn" data-page="dentureMaterialAssignments">
+      <span>🦷</span><span>Denture Material Assignment</span>
+       </button>
+       <button class="nav-btn" data-page="rptReasons">
+     <span>📑</span><span>أسباب RPT</span>
+     </button>
+    </div>
+  </div>
+
+  <div class="menu-section">
+    <button class="menu-section-title" onclick="toggleMenuSection(this)">
+      <span>المخزون</span><span>⌄</span>
+    </button>
+
+    <div class="menu-items">
+      <button class="nav-btn" data-page="warehouses"><span>🏢</span><span>المستودعات</span></button>
+<button class="nav-btn" data-page="inventoryGroups"><span>📦</span><span>مجموعات المخزون</span></button>
+<button class="nav-btn" data-page="inventoryDelivery"><span>📤</span><span>تسليم المخزون</span></button>
+<button class="nav-btn" data-page="inventoryTransaction"><span>➕</span><span>معاملة مخزون</span></button>
+<button class="nav-btn" data-page="inventoryDeliveryList"><span>📋</span><span>قائمة تسليم المخزون</span></button>
+<button class="nav-btn" data-page="warehouseStatus"><span>📊</span><span>حالة المستودع</span></button>
+<button class="nav-btn" data-page="inventoryTransactions"><span>🔄</span><span>معاملات المخزون</span></button>
+ </div>
+  </div>
+
+  <div class="menu-section">
+    <button class="menu-section-title" onclick="toggleMenuSection(this)">
+      <span>سير العمل</span><span>⌄</span>
+    </button>
+
+    <div class="menu-items">
+     <button class="nav-btn" data-page="workflowUnits"><span>🏗</span><span>الوحدات</span></button>
+<button class="nav-btn" data-page="workflowStages"><span>🛠</span><span>المراحل</span></button>
+<button class="nav-btn" data-page="technicianUnitAssignments"><span>👨‍🔧</span><span>تخصيص الفني للوحدة</span></button>
+<button class="nav-btn" data-page="dentureWorkflows"><span>🧩</span><span>سير عمل الطقم</span></button>
+    </div>
+  </div>
+
+  <div class="menu-section">
+    <button class="menu-section-title" onclick="toggleMenuSection(this)">
+      <span>الإعدادات</span><span>⌄</span>
+    </button>
+
+    <div class="menu-items">
+      <button class="nav-btn" data-page="settings"><span>🌐</span><span>اللغة</span></button>
+      <button class="nav-btn" onclick="logout()"><span>🚪</span><span>تسجيل خروج</span></button>
+    </div>
+  </div>
+
+</nav>
+
+    <button class="logout-btn" onclick="logout()" data-i18n="logout">
+      تسجيل الخروج
+    </button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">لوحة التحكم</h1>
+        <p id="pageSubtitle">نظرة عامة على المخبر</p>
+      </div>
+
+      <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">
+        English
+      </button>
+    </header>
+
+    <section id="dashboardPage" class="page active-page">
+      <div class="cards">
+        <div class="card">
+          <span data-i18n="totalCases">عدد الطلبات</span>
+          <strong id="totalCases">0</strong>
+        </div>
+
+        <div class="card">
+          <span data-i18n="totalDoctors">عدد الأطباء</span>
+          <strong id="totalDoctors">0</strong>
+        </div>
+
+        <div class="card">
+          <span data-i18n="totalMoney">إجمالي المبالغ</span>
+          <strong id="totalMoney">$0</strong>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 data-i18n="latestCases">آخر الطلبات</h2>
+        <div id="latestCasesList" class="list"></div>
+      </div>
+      <div class="charts-grid">
+  <div class="panel">
+    <h2 data-i18n="revenueChart">الإيرادات</h2>
+    <canvas id="revenueChart"></canvas>
+  </div>
+
+  <div class="panel">
+    <h2 data-i18n="casesChart">حالات الطلبات</h2>
+    <canvas id="casesStatusChart"></canvas>
+  </div>
+</div>
+    </section>
+
+    <section id="casesPage" class="page">
+    <div class="panel">
+  <h2 data-i18n="addCase">إضافة طلب جديد</h2>
+
+  <div class="case-form-pro">
+    <div class="field-box">
+      <label>الطبيب</label>
+      <select id="doctorSelect"></select>
+    </div>
+
+    <div class="field-box">
+      <label>اسم المريض</label>
+      <input id="patientName" placeholder="مثال: محمد أحمد" />
+    </div>
+
+    <div class="field-box">
+      <label>نوع العمل</label>
+      <input id="workType" placeholder="Zircon / Crown / Bridge" />
+    </div>
+
+    <div class="field-box">
+      <label>اللون / Shade</label>
+      <input id="shade" placeholder="A1 / A2 / B1" />
+    </div>
+
+    <div class="field-box">
+      <label>عدد الأسنان</label>
+      <input id="teethCount" type="number" value="1" min="1" />
+    </div>
+
+    <div class="field-box">
+      <label>تاريخ التسليم</label>
+      <input id="deliveryDate" type="date" />
+    </div>
+
+    <div class="field-box">
+      <label>السعر</label>
+      <input id="price" type="number" placeholder="0" />
+    </div>
+
+    <div class="field-box full">
+      <label>ملاحظات</label>
+      <textarea id="notes" placeholder="أي ملاحظات على الحالة"></textarea>
+    </div>
+
+    <div class="form-actions full">
+      <button class="secondary-btn" type="button" onclick="clearCaseForm()">تفريغ</button>
+      <button class="primary-btn" type="button" onclick="addCase()">حفظ الطلب</button>
+    </div>
+  </div>
+</div>
+
+      <div class="panel">
+        <h2 data-i18n="casesList">قائمة الطلبات</h2>
+        <div id="casesList" class="list"></div>
+      </div>
+    </section>
+
+    <section id="doctorsPage" class="page">
+      <div class="panel">
+        <h2 data-i18n="addDoctor">إضافة طبيب</h2>
+
+        <div class="form-grid">
+          <input id="doctorName" data-placeholder="doctorName" placeholder="اسم الطبيب" />
+          <input id="doctorPhone" data-placeholder="phone" placeholder="رقم الهاتف" />
+         <label>العيادة</label>
+           <select id="doctorClinicSelect"></select>
+          <button onclick="addDoctor()" data-i18n="add">إضافة</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 data-i18n="doctorsList">قائمة الأطباء</h2>
+        <div id="doctorsList" class="list"></div>
+      </div>
+    </section>
+<section id="invoicesPage" class="page">
+  <div class="panel">
+    <h2 data-i18n="createInvoice">إنشاء فاتورة</h2>
+
+    <div class="form-grid">
+      <select id="invoiceCaseSelect"></select>
+      <input id="invoiceTotal" type="number" data-placeholder="total" placeholder="المجموع" />
+      <input id="invoicePaid" type="number" data-placeholder="paid" placeholder="المدفوع" />
+      <button onclick="addInvoice()" data-i18n="add">إضافة</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 data-i18n="invoicesList">قائمة الفواتير</h2>
+    <div id="invoicesList" class="list"></div>
+  </div>
+</section>
+
+    <section id="settingsPage" class="page">
+      <div class="panel">
+        <h2 data-i18n="settings">الإعدادات</h2>
+        <button onclick="toggleLanguage()" data-i18n="changeLanguage">
+          تغيير اللغة
+        </button>
+      </div>
+    </section>
+   <section id="trialsPage" class="page">
+  <div class="panel">
+    <h2>قائمة التجارب</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>الحالة (Case)</label>
+<select id="trialCaseSelect"></select>
+        <label>اسم المريض</label>
+        <input id="trialPatientName" placeholder="اسم المريض" />
+      </div>
+
+      <div class="field-box">
+        <label>نوع التجربة</label>
+        <input id="trialType" placeholder="Try-in / Bite / Shade" />
+      </div>
+
+      <div class="field-box">
+        <label>تاريخ التجربة</label>
+        <input id="trialDate" type="date" />
+      </div>
+
+      <div class="field-box">
+        <label>الحالة</label>
+        <select id="trialStatus">
+          <option value="pending">غير مسلّمة</option>
+          <option value="delivered">مسلّمة</option>
+        </select>
+      </div>
+
+      <div class="field-box full">
+        <label>ملاحظات</label>
+        <textarea id="trialNotes" placeholder="ملاحظات التجربة"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="secondary-btn" type="button" onclick="clearTrialForm()">تفريغ</button>
+        <button class="primary-btn" type="button" onclick="addTrial()">حفظ التجربة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>التجارب المسجلة</h2>
+    <div id="trialsList" class="list"></div>
+  </div>
+</section>
+
+<section id="reportsPage" class="page">
+  <div class="empty-page">
+    <h2>التقارير</h2>
+    <p>صفحة التقارير سيتم تطويرها لاحقًا.</p>
+  </div>
+</section>
+
+</section>
+<section id="activeCasesPage" class="page">
+  <div class="panel">
+    <h2>أوامر العمل النشطة</h2>
+    <div id="activeCasesList" class="list"></div>
+  </div>
+</section>
+<section id="completedCasesPage" class="page">
+  <div class="panel">
+    <h2>أوامر العمل المكتملة</h2>
+    <div id="completedCasesList" class="list"></div>
+  </div>
+</section>
+<section id="cancelledCasesPage" class="page">
+  <div class="panel">
+    <h2>أوامر العمل الملغاة</h2>
+    <div id="cancelledCasesList" class="list"></div>
+  </div>
+</section>
+<section id="sendCompletedPage" class="page">
+  <div class="panel">
+    <h2>إرسال العوامل المكتملة</h2>
+    <p class="page-hint">الطلبات الجاهزة للإرسال أو التسليم</p>
+    <div id="sendCompletedList" class="list"></div>
+  </div>
+</section>
+<section id="pendingTrialsPage" class="page">
+  <div class="panel">
+    <h2>التجارب غير المسلّمة</h2>
+    <div id="pendingTrialsList" class="list"></div>
+  </div>
+</section>
+<section id="trialExitPage" class="page">
+  <div class="panel">
+    <h2>خروج تجربة</h2>
+    <p class="page-hint">التجارب غير المسلّمة الجاهزة للخروج</p>
+    <div id="trialExitList" class="list"></div>
+  </div>
+</section>
+<section id="dentureReportPage" class="page">
+  <div class="panel">
+    <h2>تقرير قطع الأسنان الصناعية</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>من تاريخ</label>
+        <input id="dentureFromDate" type="date" />
+      </div>
+
+      <div class="field-box">
+        <label>إلى تاريخ</label>
+        <input id="dentureToDate" type="date" />
+      </div>
+
+      <div class="field-box">
+        <label>الطبيب</label>
+        <select id="dentureDoctorFilter"></select>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="loadDentureReport()">عرض التقرير</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>نتائج التقرير</h2>
+    <div id="dentureReportResult" class="list"></div>
+  </div>
+</section>
+<section id="rptReportPage" class="page">
+  <div class="panel">
+    <h2>تقرير أعمال RPT</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>من تاريخ</label>
+        <input id="rptFromDate" type="date" />
+      </div>
+
+      <div class="field-box">
+        <label>إلى تاريخ</label>
+        <input id="rptToDate" type="date" />
+      </div>
+
+      <div class="field-box">
+        <label>الطبيب</label>
+        <select id="rptDoctorFilter"></select>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="loadRptReport()">عرض التقرير</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>نتائج التقرير</h2>
+    <div id="rptReportResult" class="list"></div>
+  </div>
+</section>
+<section id="paymentsPage" class="page">
+  <div class="panel">
+    <h2>الدفع</h2>
+    <p class="page-hint">إضافة دفعات على الفواتير غير المدفوعة أو الجزئية</p>
+    <div id="paymentsList" class="list"></div>
+  </div>
+</section>
+<section id="collectionsPage" class="page">
+  <div class="panel">
+    <h2>التحصيل</h2>
+    <p class="page-hint">الفواتير التي تم تحصيلها بالكامل</p>
+    <div id="collectionsList" class="list"></div>
+  </div>
+</section>
+<section id="currentMovementsPage" class="page">
+  <div class="panel">
+    <h2>الحركات الحالية</h2>
+    <p class="page-hint">ملخص الفواتير والمدفوعات الحالية</p>
+    <div id="currentMovementsList" class="list"></div>
+  </div>
+</section>
+<section id="currentLedgerPage" class="page">
+  <div class="panel">
+    <h2>السجل الحالي</h2>
+    <p class="page-hint">سجل كامل للفواتير والحسابات</p>
+    <div id="currentLedgerList" class="list"></div>
+  </div>
+</section>
+<section id="clinicsPage" class="page">
+  <div class="panel">
+    <h2>العيادات</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>اسم العيادة</label>
+        <input id="clinicNameInput" placeholder="اسم العيادة" />
+      </div>
+
+      <div class="field-box">
+        <label>رقم الهاتف</label>
+        <input id="clinicPhoneInput" placeholder="رقم الهاتف" />
+      </div>
+
+      <div class="field-box full">
+        <label>العنوان</label>
+        <textarea id="clinicAddressInput" placeholder="عنوان العيادة"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addClinic()">حفظ العيادة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة العيادات</h2>
+    <div id="clinicsList" class="list"></div>
+  </div>
+</section>
+<section id="techniciansPage" class="page">
+  <div class="panel">
+    <h2>الفني</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>اسم الفني</label>
+        <input id="technicianNameInput" placeholder="اسم الفني" />
+      </div>
+
+      <div class="field-box">
+        <label>رقم الهاتف</label>
+        <input id="technicianPhoneInput" placeholder="رقم الهاتف" />
+      </div>
+
+      <div class="field-box">
+        <label>التخصص</label>
+        <input id="technicianSpecialtyInput" placeholder="مثال: زيركون / أطقم / تلوين" />
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addTechnician()">حفظ الفني</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة الفنيين</h2>
+    <div id="techniciansList" class="list"></div>
+  </div>
+</section>
+<section id="artificialTeethPage" class="page">
+  <div class="panel">
+    <h2>الأسنان الاصطناعية</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>الاسم</label>
+        <input id="artificialToothName" placeholder="مثال: Upper Molar Set" />
+      </div>
+
+      <div class="field-box">
+        <label>النوع</label>
+        <input id="artificialToothType" placeholder="Anterior / Posterior / Full Set" />
+      </div>
+
+      <div class="field-box">
+        <label>اللون / Shade</label>
+        <input id="artificialToothShade" placeholder="A1 / A2 / B1" />
+      </div>
+
+      <div class="field-box">
+        <label>المادة</label>
+        <input id="artificialToothMaterial" placeholder="Acrylic / Composite" />
+      </div>
+
+      <div class="field-box">
+        <label>السعر</label>
+        <input id="artificialToothPrice" type="number" placeholder="0" />
+      </div>
+
+      <div class="field-box full">
+        <label>ملاحظات</label>
+        <textarea id="artificialToothNotes" placeholder="ملاحظات"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addArtificialTooth()">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة الأسنان الاصطناعية</h2>
+    <div id="artificialTeethList" class="list"></div>
+  </div>
+</section>
+<section id="shadesPage" class="page">
+  <div class="panel">
+    <h2>تعريف الظل / اللون</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>كود اللون</label>
+        <input id="shadeCode" placeholder="A1 / A2 / B1" />
+      </div>
+
+      <div class="field-box">
+        <label>اسم اللون</label>
+        <input id="shadeName" placeholder="Light / Natural / Dark" />
+      </div>
+
+      <div class="field-box">
+        <label>التصنيف</label>
+        <input id="shadeCategory" placeholder="Vita / Ivoclar / Custom" />
+      </div>
+
+      <div class="field-box full">
+        <label>ملاحظات</label>
+        <textarea id="shadeNotes" placeholder="ملاحظات"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addShade()">حفظ اللون</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة الألوان</h2>
+    <div id="shadesList" class="list"></div>
+  </div>
+</section>
+<section id="trialTypesPage" class="page">
+  <div class="panel">
+    <h2>أنواع التجربة</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>اسم نوع التجربة</label>
+        <input id="trialTypeName" placeholder="مثال: Try-in / Bite / Shade" />
+      </div>
+
+      <div class="field-box">
+        <label>الكود</label>
+        <input id="trialTypeCode" placeholder="TRY / BITE / SHADE" />
+      </div>
+
+      <div class="field-box full">
+        <label>الوصف</label>
+        <textarea id="trialTypeDescription" placeholder="وصف نوع التجربة"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addTrialType()">حفظ النوع</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة أنواع التجربة</h2>
+    <div id="trialTypesList" class="list"></div>
+  </div>
+</section>
+<section id="externalLabsPage" class="page">
+  <div class="panel">
+    <h2>مختبر خارجي جديد</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>اسم المختبر</label>
+        <input id="externalLabName" placeholder="اسم المختبر الخارجي" />
+      </div>
+
+      <div class="field-box">
+        <label>رقم الهاتف</label>
+        <input id="externalLabPhone" placeholder="رقم الهاتف" />
+      </div>
+
+      <div class="field-box">
+        <label>التخصص</label>
+        <input id="externalLabSpecialty" placeholder="مثال: زيركون / أطقم / طباعة" />
+      </div>
+
+      <div class="field-box full">
+        <label>العنوان</label>
+        <textarea id="externalLabAddress" placeholder="عنوان المختبر"></textarea>
+      </div>
+
+      <div class="field-box full">
+        <label>ملاحظات</label>
+        <textarea id="externalLabNotes" placeholder="ملاحظات"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addExternalLab()">حفظ المختبر</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة المختبرات الخارجية</h2>
+    <div id="externalLabsList" class="list"></div>
+  </div>
+</section>
+<section id="priceListPage" class="page">
+  <div class="panel">
+    <h2>قائمة الأسعار</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>اسم الخدمة / الصنف</label>
+        <input id="priceItemName" placeholder="مثال: Zircon Crown" />
+      </div>
+
+      <div class="field-box">
+        <label>التصنيف</label>
+        <input id="priceCategory" placeholder="Crown / Bridge / Denture" />
+      </div>
+
+      <div class="field-box">
+        <label>السعر</label>
+        <input id="priceValue" type="number" placeholder="0" />
+      </div>
+
+      <div class="field-box full">
+        <label>ملاحظات</label>
+        <textarea id="priceNotes" placeholder="ملاحظات"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addPriceItem()">حفظ السعر</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>الأسعار المسجلة</h2>
+    <div id="priceListItems" class="list"></div>
+  </div>
+</section>
+<section id="dentureCustomizationsPage" class="page">
+  <div class="panel">
+    <h2>تخصيص الأطقم</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>اسم التخصيص</label>
+        <input id="dentureCustomizationName" placeholder="مثال: Full Denture Custom Setup" />
+      </div>
+
+      <div class="field-box">
+        <label>نوع الطقم</label>
+        <input id="dentureCustomizationType" placeholder="Full / Partial / Flexible" />
+      </div>
+
+      <div class="field-box">
+        <label>المادة</label>
+        <input id="dentureCustomizationMaterial" placeholder="Acrylic / Flexible / Metal" />
+      </div>
+
+      <div class="field-box">
+        <label>اللون / Shade</label>
+        <input id="dentureCustomizationShade" placeholder="A1 / A2 / B1" />
+      </div>
+
+      <div class="field-box full">
+        <label>ملاحظات</label>
+        <textarea id="dentureCustomizationNotes" placeholder="ملاحظات التخصيص"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addDentureCustomization()">حفظ التخصيص</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة تخصيصات الأطقم</h2>
+    <div id="dentureCustomizationsList" class="list"></div>
+  </div>
+</section>
+<section id="materialsPage" class="page">
+  <div class="panel">
+    <h2>المواد</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>اسم المادة</label>
+        <input id="materialName" placeholder="مثال: Zircon Block" />
+      </div>
+
+      <div class="field-box">
+        <label>التصنيف</label>
+        <input id="materialCategory" placeholder="Zircon / Acrylic / Wax" />
+      </div>
+
+      <div class="field-box">
+        <label>الوحدة</label>
+        <input id="materialUnit" placeholder="قطعة / علبة / غرام" />
+      </div>
+
+      <div class="field-box">
+        <label>الكمية</label>
+        <input id="materialQuantity" type="number" placeholder="0" />
+      </div>
+
+      <div class="field-box full">
+        <label>ملاحظات</label>
+        <textarea id="materialNotes" placeholder="ملاحظات"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addMaterial()">حفظ المادة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة المواد</h2>
+    <div id="materialsList" class="list"></div>
+  </div>
+</section>
+<section id="bankAccountsPage" class="page">
+  <div class="panel">
+    <h2>الحساب البنكي</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>اسم البنك</label>
+        <input id="bankName" placeholder="اسم البنك" />
+      </div>
+
+      <div class="field-box">
+        <label>اسم الحساب</label>
+        <input id="accountName" placeholder="اسم صاحب الحساب" />
+      </div>
+
+      <div class="field-box">
+        <label>رقم الحساب</label>
+        <input id="accountNumber" placeholder="رقم الحساب" />
+      </div>
+
+      <div class="field-box">
+        <label>IBAN</label>
+        <input id="iban" placeholder="IBAN" />
+      </div>
+
+      <div class="field-box">
+        <label>الرصيد</label>
+        <input id="bankBalance" type="number" placeholder="0" />
+      </div>
+
+      <div class="field-box full">
+        <label>ملاحظات</label>
+        <textarea id="bankNotes" placeholder="ملاحظات"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addBankAccount()">حفظ الحساب</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>الحسابات البنكية</h2>
+    <div id="bankAccountsList" class="list"></div>
+  </div>
+</section>
+<section id="dentureMaterialAssignmentsPage" class="page">
+  <div class="panel">
+    <h2>Denture Material Assignment</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>اسم الطقم</label>
+        <input id="dmaDentureName" placeholder="مثال: Full Upper Denture" />
+      </div>
+
+      <div class="field-box">
+        <label>المادة</label>
+        <select id="dmaMaterialSelect"></select>
+      </div>
+
+      <div class="field-box">
+        <label>الكمية</label>
+        <input id="dmaQuantity" type="number" placeholder="1" value="1" />
+      </div>
+
+      <div class="field-box full">
+        <label>ملاحظات</label>
+        <textarea id="dmaNotes" placeholder="ملاحظات"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addDentureMaterialAssignment()">حفظ الربط</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة ربط مواد الأطقم</h2>
+    <div id="dentureMaterialAssignmentsList" class="list"></div>
+  </div>
+</section>
+<section id="rptReasonsPage" class="page">
+  <div class="panel">
+    <h2>أسباب RPT</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>سبب RPT</label>
+        <input id="rptReasonInput" placeholder="مثال: كسر / تعديل لون / إعادة تصنيع" />
+      </div>
+
+      <div class="field-box">
+        <label>التصنيف</label>
+        <input id="rptReasonCategory" placeholder="Technical / Doctor / Patient" />
+      </div>
+
+      <div class="field-box full">
+        <label>ملاحظات</label>
+        <textarea id="rptReasonNotes" placeholder="ملاحظات"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addRptReason()">حفظ السبب</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة أسباب RPT</h2>
+    <div id="rptReasonsList" class="list"></div>
+  </div>
+</section>
+<section id="warehousesPage" class="page">
+  <div class="panel">
+    <h2>المستودعات</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>اسم المستودع</label>
+        <input id="warehouseName" placeholder="مثال: المستودع الرئيسي" />
+      </div>
+
+      <div class="field-box">
+        <label>الموقع</label>
+        <input id="warehouseLocation" placeholder="موقع المستودع" />
+      </div>
+
+      <div class="field-box">
+        <label>المسؤول</label>
+        <input id="warehouseManager" placeholder="اسم المسؤول" />
+      </div>
+
+      <div class="field-box full">
+        <label>ملاحظات</label>
+        <textarea id="warehouseNotes" placeholder="ملاحظات"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addWarehouse()">حفظ المستودع</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة المستودعات</h2>
+    <div id="warehousesList" class="list"></div>
+  </div>
+</section>
+<section id="inventoryGroupsPage" class="page">
+  <div class="panel">
+    <h2>مجموعات المخزون</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>اسم المجموعة</label>
+        <input id="inventoryGroupName" placeholder="مثال: Zircon / Acrylic / Tools" />
+      </div>
+
+      <div class="field-box">
+        <label>الكود</label>
+        <input id="inventoryGroupCode" placeholder="مثال: ZIR / ACR / TLS" />
+      </div>
+
+      <div class="field-box full">
+        <label>الوصف</label>
+        <textarea id="inventoryGroupDescription" placeholder="وصف المجموعة"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addInventoryGroup()">حفظ المجموعة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة مجموعات المخزون</h2>
+    <div id="inventoryGroupsList" class="list"></div>
+  </div>
+</section>
+<section id="inventoryDeliveryPage" class="page">
+  <div class="panel">
+    <h2>تسليم المخزون</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>المستودع</label>
+        <select id="deliveryWarehouseSelect"></select>
+      </div>
+
+      <div class="field-box">
+        <label>المادة</label>
+        <select id="deliveryMaterialSelect"></select>
+      </div>
+
+      <div class="field-box">
+        <label>الكمية</label>
+        <input id="deliveryQuantity" type="number" placeholder="0" />
+      </div>
+
+      <div class="field-box">
+        <label>تم التسليم إلى</label>
+        <input id="deliveredTo" placeholder="اسم المستلم / القسم" />
+      </div>
+
+      <div class="field-box">
+        <label>تاريخ التسليم</label>
+        <input id="inventoryDeliveryDate" type="date" />
+      </div>
+
+      <div class="field-box full">
+        <label>ملاحظات</label>
+        <textarea id="inventoryDeliveryNotes" placeholder="ملاحظات"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addInventoryDelivery()">حفظ التسليم</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>عمليات تسليم المخزون</h2>
+    <div id="inventoryDeliveriesList" class="list"></div>
+  </div>
+</section>
+<section id="inventoryTransactionPage" class="page">
+  <div class="panel">
+    <h2>معاملة مخزون</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>المستودع</label>
+        <select id="transactionWarehouseSelect"></select>
+      </div>
+
+      <div class="field-box">
+        <label>المادة</label>
+        <select id="transactionMaterialSelect"></select>
+      </div>
+
+      <div class="field-box">
+        <label>نوع المعاملة</label>
+        <select id="transactionType">
+          <option value="in">إدخال</option>
+          <option value="out">إخراج</option>
+          <option value="adjustment">تعديل</option>
+        </select>
+      </div>
+
+      <div class="field-box">
+        <label>الكمية</label>
+        <input id="transactionQuantity" type="number" placeholder="0" />
+      </div>
+
+      <div class="field-box">
+        <label>التاريخ</label>
+        <input id="transactionDate" type="date" />
+      </div>
+
+      <div class="field-box full">
+        <label>ملاحظات</label>
+        <textarea id="transactionNotes" placeholder="ملاحظات"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addInventoryTransaction()">حفظ المعاملة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>معاملات المخزون</h2>
+    <div id="inventoryTransactionsList" class="list"></div>
+  </div>
+</section>
+<section id="inventoryDeliveryListPage" class="page">
+  <div class="panel">
+    <h2>قائمة تسليم المخزون</h2>
+    <p class="page-hint">عرض جميع عمليات تسليم المخزون المسجلة</p>
+    <div id="inventoryDeliveryListResult" class="list"></div>
+  </div>
+</section>
+<section id="warehouseStatusPage" class="page">
+  <div class="panel">
+    <h2>حالة المستودع</h2>
+    <p class="page-hint">رصيد المواد حسب معاملات المخزون والتسليمات</p>
+    <div id="warehouseStatusResult" class="list"></div>
+  </div>
+</section>
+<section id="inventoryTransactionsPage" class="page">
+  <div class="panel">
+    <h2>معاملات المخزون</h2>
+    <p class="page-hint">عرض جميع معاملات الإدخال والإخراج والتعديل</p>
+    <div id="inventoryTransactionsPageList" class="list"></div>
+  </div>
+</section>
+<section id="workflowUnitsPage" class="page">
+  <div class="panel">
+    <h2>الوحدات</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>اسم الوحدة</label>
+        <input id="workflowUnitName" placeholder="مثال: قسم الزيركون" />
+      </div>
+
+      <div class="field-box">
+        <label>الكود</label>
+        <input id="workflowUnitCode" placeholder="ZIR / ACR / FIN" />
+      </div>
+
+      <div class="field-box full">
+        <label>الوصف</label>
+        <textarea id="workflowUnitDescription" placeholder="وصف الوحدة"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addWorkflowUnit()">حفظ الوحدة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة الوحدات</h2>
+    <div id="workflowUnitsList" class="list"></div>
+  </div>
+</section>
+<section id="workflowStagesPage" class="page">
+  <div class="panel">
+    <h2>المراحل</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>اسم المرحلة</label>
+        <input id="workflowStageName" placeholder="مثال: تصميم / تصنيع / تلميع" />
+      </div>
+
+      <div class="field-box">
+        <label>الكود</label>
+        <input id="workflowStageCode" placeholder="DES / MIL / POL" />
+      </div>
+
+      <div class="field-box">
+        <label>الوحدة</label>
+        <select id="workflowStageUnitSelect"></select>
+      </div>
+
+      <div class="field-box">
+        <label>الترتيب</label>
+        <input id="workflowStageOrder" type="number" placeholder="0" />
+      </div>
+
+      <div class="field-box full">
+        <label>الوصف</label>
+        <textarea id="workflowStageDescription" placeholder="وصف المرحلة"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addWorkflowStage()">حفظ المرحلة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة المراحل</h2>
+    <div id="workflowStagesList" class="list"></div>
+  </div>
+</section>
+<section id="technicianUnitAssignmentsPage" class="page">
+  <div class="panel">
+    <h2>تخصيص الفني للوحدة</h2>
+
+    <div class="case-form-pro">
+      <div class="field-box">
+        <label>الفني</label>
+        <select id="assignmentTechnicianSelect"></select>
+      </div>
+
+      <div class="field-box">
+        <label>الوحدة</label>
+        <select id="assignmentUnitSelect"></select>
+      </div>
+
+      <div class="field-box full">
+        <label>ملاحظات</label>
+        <textarea id="assignmentNotes" placeholder="ملاحظات"></textarea>
+      </div>
+
+      <div class="form-actions full">
+        <button class="primary-btn" type="button" onclick="addTechnicianUnitAssignment()">حفظ التخصيص</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>قائمة التخصيصات</h2>
+    <div id="technicianUnitAssignmentsList" class="list"></div>
+  </div>
+</section>
+  </main>
+<div id="editModal" class="modal">
+  <div class="modal-card">
+    <h2 data-i18n="editCase">تعديل الطلب</h2>
+
+    <input type="hidden" id="editCaseId" />
+
+    <select id="editDoctorSelect"></select>
+    <input id="editPatientName" placeholder="اسم المريض" />
+    <input id="editWorkType" placeholder="نوع العمل" />
+    <input id="editPrice" type="number" placeholder="السعر" />
+
+    <div class="modal-actions">
+      <button onclick="closeEditModal()" data-i18n="cancel">إلغاء</button>
+      <button onclick="saveEditCase()" data-i18n="save">حفظ</button>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
