@@ -1,4 +1,4 @@
-const API = "http://localhost:5000/api";
+const API = "https://labtodent.onrender.com/api";
 
 if (!localStorage.getItem("token")) {
   window.location.href = "login.html";

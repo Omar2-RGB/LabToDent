@@ -1,8 +1,8 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
 const authRoutes = require("./routes/auth.routes");
-
 const app = express();
 
 app.use(cors());
@@ -21,7 +21,7 @@ app.get("/login", (req, res) => {
   res.sendFile(path.join(__dirname, "../frontend/login.html"));
 });
 app.listen(5000, () => {
-  console.log("Backend running on http://localhost:5000");
+  console.log("Backend running on https://labtodent.onrender.com");
 });
 const casesRoutes = require("./routes/cases.routes");
 
@@ -71,3 +71,12 @@ const workflowStagesRoutes = require("./routes/workflowStages.routes");
 app.use("/api/workflow-stages", workflowStagesRoutes);
 const technicianUnitAssignmentsRoutes = require("./routes/technicianUnitAssignments.routes");
 app.use("/api/technician-unit-assignments", technicianUnitAssignmentsRoutes);
+const pool = require("./db");
+
+pool.query("SELECT NOW()", (err, res) => {
+  if (err) {
+    console.log(err);
+  } else {
+    console.log(res.rows);
+  }
+});
